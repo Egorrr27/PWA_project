@@ -1,0 +1,16 @@
+{
+  "name": "Выездной специалист",
+  "short_name": "Заявки",
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#e9eef3",
+  "background_color": "#ffffff",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

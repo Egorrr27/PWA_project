@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Выездной специалист - Заявки</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="icon.svg">
+    <meta name="theme-color" content="#e9eef3">
+</head>
+<body>
+    <div class="app">
+        <header>
+            <div class="header-left">
+                <img src="icon.svg" alt="Иконка" class="app-icon">
+                <h1>Заявки</h1>
+            </div>
+            <div class="network-status" id="networkStatus">
+                <span class="online">Онлайн</span>
+                <span class="offline hidden">Офлайн</span>
+            </div>
+        </header>
+
+        <div class="filters">
+            <select id="filterStatus">
+                <option value="all">Все статусы</option>
+                <option value="new">Новая</option>
+                <option value="in_progress">В работе</option>
+                <option value="done">Выполнено</option>
+            </select>
+            <select id="filterPriority">
+                <option value="all">Все приоритеты</option>
+                <option value="low">Низкий</option>
+                <option value="medium">Средний</option>
+                <option value="high">Высокий</option>
+            </select>
+            <button id="newTicketBtn" class="btn-primary">Новая заявка</button>
+        </div>
+
+        <div id="ticketsList" class="tickets-list"></div>
+    </div>
+
+    <div id="modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modalTitle">Создать заявку</h2>
+            <form id="ticketForm">
+                <input type="text" id="title" placeholder="Заголовок" required>
+                <textarea id="description" placeholder="Описание" rows="3" required></textarea>
+                <select id="priority">
+                    <option value="low">Низкий приоритет</option>
+                    <option value="medium" selected>Средний приоритет</option>
+                    <option value="high">Высокий приоритет</option>
+                </select>
+                <select id="status">
+                    <option value="new">Новая</option>
+                    <option value="in_progress">В работе</option>
+                    <option value="done">Выполнено</option>
+                </select>
+                <div class="form-buttons">
+                    <button type="submit" class="btn-primary">Сохранить</button>
+                    <button type="button" id="cancelBtn" class="btn-secondary">Отмена</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js')
+                .then(() => console.log('SW registered'))
+                .catch(err => console.log('SW error:', err));
+        }
+    </script>
+</body>
+</html>
